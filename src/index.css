@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* ── Sophisticated Dark Premium Colors and Variables ───── */
+:root {
+  --bg-void: #060608;
+  --bg-panel: #0a0a0d;
+  --bg-surface: #0f0f13;
+  --bg-input: #131318;
+  --indigo-primary: #6366f1;
+  --indigo-bright: #818cf8;
+  --indigo-dim: #4338ca;
+  --indigo-glow-soft: rgba(99, 102, 241, 0.06);
+  --indigo-glow-strong: rgba(99, 102, 241, 0.30);
+  --cyan-primary: #06b6d4;
+  --cyan-bright: #22d3ee;
+  --cyan-glow-soft: rgba(6, 182, 212, 0.08);
+  --violet-primary: #8b5cf6;
+  --violet-bright: #a78bfa;
+  --violet-glow-soft: rgba(139, 92, 246, 0.08);
+  --green-active: #10b981;
+  --text-primary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-label: #94a3b8;
+  --border-dim: rgba(255, 255, 255, 0.04);
+  --border-active: rgba(99, 102, 241, 0.25);
+}
+
+/* ── Screen Ambient Design ──────────────────────────────── */
+.terminal-screen {
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+  background-color: var(--bg-void);
+}
+
+/* Cyber sci-fi spatial network grid projection overlay */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Luxury ambient radial dark spotlight */
+.terminal-screen::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.02) 0%, rgba(10, 10, 11, 0) 50%),
+    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.02) 0%, rgba(10, 10, 11, 0) 60%),
+    radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.02) 0%, rgba(6, 6, 8, 0) 80%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Futuristic sweep laser scanning line */
+@keyframes laser-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.laser-scanner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.35), rgba(6, 182, 212, 0.2), transparent);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  pointer-events: none;
+  z-index: 40;
+  animation: laser-sweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  opacity: 0.45;
+}
+
+/* Pulse animation for active active status indicator */
+@keyframes indigo-pulse {
+  0% {
+    box-shadow: 0 0 4px var(--indigo-dim);
+    opacity: 0.7;
+    filter: brightness(0.9);
+  }
+  100% {
+    box-shadow: 0 0 14px var(--indigo-bright);
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+}
+
+.indigo-pulse-effect {
+  animation: indigo-pulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Cyan accent pulse for temporal engine */
+@keyframes temporal-pulse {
+  0% {
+    box-shadow: 0 0 3px rgba(6, 182, 212, 0.3);
+    border-color: rgba(6, 182, 212, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+    border-color: rgba(6, 182, 212, 0.5);
+  }
+}
+
+.temporal-pulse-effect {
+  animation: temporal-pulse 2s ease-in-out infinite alternate;
+}
+
+/* Blue pulse for thinking simulation */
+@keyframes processing-pulse {
+  0% {
+    box-shadow: 0 0 3px rgba(129, 140, 248, 0.3);
+    opacity: 0.6;
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(129, 140, 248, 0.8);
+    opacity: 1;
+  }
+}
+
+.processing-pulse-effect {
+  animation: processing-pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* Indigo and Cyber highlights */
+.text-indigo-glow {
+  color: var(--indigo-bright);
+  text-shadow: 0 0 6px rgba(99, 102, 241, 0.4);
+}
+
+.text-cyan-glow {
+  color: var(--cyan-bright);
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.text-violet-glow {
+  color: var(--violet-bright);
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+}
+
+/* Premium micro-borders and cards with cyber corners styling */
+.premium-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* Futuristic scanning data list decoration */
+.cyber-list-item {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.01);
+  transition: all 0.2s ease;
+}
+
+.cyber-list-item:hover {
+  border-color: rgba(99, 102, 241, 0.15);
+  background: rgba(99, 102, 241, 0.02);
+}
+
+/* Futuristic custom range input styling for premium parameters */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--indigo-primary);
+  box-shadow: 0 0 8px var(--indigo-bright);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-bright);
+}
+
+/* Custom modern scrollbar design */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 11, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--indigo-bright);
+}
+
+/* Blink cursors */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink-char::after {
+  content: '▋';
+  color: var(--indigo-primary);
+  animation: cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+}
